@@ -20,6 +20,7 @@ class MailgunMailer implements PlainTextMailer
     private const US_BASE_URL = 'https://api.mailgun.net/v3/%s/messages';
     private const EU_BASE_URL = 'https://api.mailgun.eu/v3/%s/messages';
 
+    /** @param \stdClass $config */
     public function __construct(private object $config) {}
 
     /**

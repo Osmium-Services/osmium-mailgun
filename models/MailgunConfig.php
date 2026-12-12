@@ -16,10 +16,10 @@ class MailgunConfig
 {
     public const REGIONS = ['eu' => 'EU', 'us' => 'US'];
 
-    private static ?object $config = null;
+    private static ?\stdClass $config = null;
     private static string $configPath = 'app/config/services/mailgun.json.php';
 
-    public static function get(): object
+    public static function get(): \stdClass
     {
         $configLoaded = self::$config !== null;
         if ($configLoaded) return self::$config;
@@ -32,7 +32,7 @@ class MailgunConfig
             return self::$config;
         }
 
-        $content = \file_get_contents($configFile);
+        $content = \file_get_contents($configFile) ?: '';
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;
@@ -64,7 +64,7 @@ class MailgunConfig
         return ($config->domain ?? '') !== '' && ($config->apiKey ?? '') !== '';
     }
 
-    private static function defaults(): object
+    private static function defaults(): \stdClass
     {
         return (object) [
             'domain' => '',
